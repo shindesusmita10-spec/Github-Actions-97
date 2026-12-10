@@ -1,0 +1,12 @@
+name: MyFirstWorkflow
+
+on: workflow_dispatch
+  
+jobs:
+  my-first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: PRINT A MESSAGE
+        run: echo "Hello, World! this is my first workflow"
+
+    
