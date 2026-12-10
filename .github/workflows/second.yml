@@ -1,4 +1,4 @@
-name: First GitHub Action
+name: First GitHub 
 
 on:
    workflow_dispatch:
@@ -16,4 +16,3 @@ jobs:
 
       - name: Check Python Version
         run: python3 --version
-
