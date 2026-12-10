@@ -1,19 +1,21 @@
 name: MyFirstWorkflow
 
-on: workflow_dispatch
+on:
+  workflow_dispatch
   
 jobs:
     firstjob:
-        runs-on: ubuntu-latest
-        steps:
-          - name: PRINT A MESSAGE
-            run: echo "Hello, World! this is my first workflow"
+      runs-on: ubuntu-latest
 
-          - name: do this calculations
-            run:  exp 12+8 
+      steps:
+        - name: PRINT A MESSAGE
+          run: echo "Hello, World! this is my first workflow"
 
-          -name: check the os info of the runner
-            run: cat /etc/os-release
+        - name: do this calculations
+          run:  exp 12+8 
+
+        - name: check the os info of the runner
+          run: cat /etc/os-release
             
 
     
