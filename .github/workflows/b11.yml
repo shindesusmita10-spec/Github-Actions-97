@@ -24,7 +24,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t docker-image:latest .
+            docker build -f .github/workflows/dockerfile -t docker-image:latest .github/workflows
 
       - name: Tag Docker image
         run: |
