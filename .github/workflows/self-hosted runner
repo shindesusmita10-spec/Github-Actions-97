@@ -16,4 +16,7 @@ jobs:
         run: uname -a
 
       - name: Check current directory
-        run:pwd
+        run: pwd
+      - name: Check disk space
+        run: df -h
+        
