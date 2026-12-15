@@ -19,4 +19,7 @@ jobs:
         run: pwd
       - name: Check disk space
         run: df -h
-        
+      - name: Check memory usage
+        run: free -h  
+      - name: Check CPU info
+        run: lscpu
