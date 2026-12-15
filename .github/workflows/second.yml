@@ -1,18 +1,38 @@
-name: First GitHub 
+ame: Build and Push Docker Image to ECR
 
 on:
-   workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
-  first-job:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome Message
-        run: echo "Hello! My first GitHub Action is working"
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Check Date
-        run: date
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
 
-      - name: Check Python Version
-        run: python3 --version
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Docker image
+        run: |
+          docker build -t docker-image:latest .
+
+      - name: Tag Docker image
+        run: |
+          docker tag docker-image:latest \
+          ${{ steps.login-ecr.outputs.registry }}/docker-image:latest
+
+      - name: Push Docker image to ECR
+        run: |
+          docker push \
+          ${{ steps.login-ecr.outputs.registry }}/docker-image:latest
+
