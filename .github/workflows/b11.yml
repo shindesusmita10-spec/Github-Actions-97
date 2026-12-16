@@ -24,7 +24,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest1 .
+          docker build -t 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest1 -f /.github/workflows/Dockerfile .
           docker push 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest1
 
       - name: Set up kubectl
