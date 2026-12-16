@@ -13,6 +13,6 @@ spec:
     spec:
       containers:
         - name: b17-container
-          image: 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest
+          image: 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest1
           ports:
             - containerPort: 80
