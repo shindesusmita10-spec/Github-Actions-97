@@ -1,4 +1,4 @@
-name: Build and Push Docker Image to ECR
+name: Build and Push deployment image through kubernetes
 
 on:
   workflow_dispatch:
@@ -19,20 +19,25 @@ jobs:
           aws-region: ap-south-1
 
       - name: Login to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
-
+        run:  |
+          aws ecr get-login-password --region ap-south-1 | \ 
+          docker login --username AWS --password-stdin .dkr.ecr.ap-south-1.amazonaws.com/078601217097
       - name: Build Docker image
         run: |
-            docker build -f .github/workflows/dockerfile -t b17:latest .github/workflows
+            docker build -t 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest .
+            docker push 078601217097.dkr.ecr.ap-south-1.amazonaws.com/b17:latest
 
-      - name: Tag Docker image
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'latest'
+      
+      - name: Configure kubectl
         run: |
-          docker tag b17:latest \
-          ${{ steps.login-ecr.outputs.registry }}/b17:latest
+          aws eks update-kubeconfig --region ap-south-1 --name b17-cluster 
 
-      - name: Push Docker image to ECR
+      - name: Deploy to Kubernetes 2
         run: |
-          docker push \
-          ${{ steps.login-ecr.outputs.registry }}/b17:latest
+          kubectl apply -f k8s/deployment.yml
+          kubectl apply -f k8s/service.yml
 
