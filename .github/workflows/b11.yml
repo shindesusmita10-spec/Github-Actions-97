@@ -39,6 +39,6 @@ jobs:
 
       - name: Deploy to Kubernetes 2
         run: |
-          kubectl apply -f .github/workflows/k8s/deployment.yml
+          kubectl apply -f .github/workflows/k8s/deploy.yml
           kubectl apply -f .github/workflows/k8s/service.yml
 
