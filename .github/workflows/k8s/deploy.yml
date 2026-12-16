@@ -1,8 +1,11 @@
+apiVersion: apps/v1
+kind: Deployment
 metadata:
+  name: b17-deployment
+  labels:
     app: b17
 spec:
   replicas: 2
-
   selector:
     matchLabels:
       app: b17
