@@ -35,7 +35,7 @@ jobs:
       
       - name: Configure kubectl
         run: |
-          aws eks update-kubeconfig --region ap-south-1 --name b17
+          aws eks update-kubeconfig --region ap-south-1 --name b15
 
       - name: Deploy to Kubernetes 2
         run: |
